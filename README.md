@@ -5,11 +5,11 @@ One SD card that collects the Ethernet and Wi-Fi MAC addresses from a stack of R
 ## Make the card
 
 1. In Raspberry Pi Imager, flash **Raspberry Pi OS Lite (64-bit)**. Skip OS customisation ("No"); the next step replaces it anyway.
-2. Re-insert the card in the Mac so `bootfs` mounts, then run:
+2. Re-insert the card in any Mac so `bootfs` mounts, then run:
    ```bash
-   ./prepare-card.sh            # defaults to /Volumes/bootfs
+   curl -fsSL https://raw.githubusercontent.com/bsitkoff/pi-mac-collector/main/setup.sh | bash
    ```
-3. Eject.
+   It ejects the card when done. (From a clone, `./prepare-card.sh` does the same without downloading.)
 
 ## Use it
 
