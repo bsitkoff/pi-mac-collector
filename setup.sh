@@ -17,7 +17,7 @@ curl -fsSL "$RAW/collect-macs.sh" -o "$BOOT/collect-macs.sh"
 
 [ -f "$BOOT/cmdline.txt.orig" ] || cp "$BOOT/cmdline.txt" "$BOOT/cmdline.txt.orig"
 LINE=$(head -1 "$BOOT/cmdline.txt.orig" | tr ' ' '\n' \
-  | grep -v -e '^systemd\.run' -e '^systemd\.unit=' -e '^$' | tr '\n' ' ')
+  | grep -v -e '^systemd\.run' -e '^systemd\.unit=' -e '^splash$' -e '^plymouth' -e '^$' | tr '\n' ' ')
 printf '%s\n' "${LINE}systemd.run=/boot/firmware/collect-macs.sh systemd.run_success_action=poweroff systemd.run_failure_action=poweroff systemd.unit=kernel-command-line.target" > "$BOOT/cmdline.txt"
 
 echo "cmdline.txt is now:"

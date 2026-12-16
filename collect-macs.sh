@@ -34,6 +34,8 @@ SERIAL=$(tr -d '\0' < /proc/device-tree/serial-number 2>/dev/null)
 [ -n "$SERIAL" ] || SERIAL=$(awk '/^Serial/ {print $3}' /proc/cpuinfo)
 MODEL=$(tr -d '\0' < /proc/device-tree/model 2>/dev/null)
 
+plymouth quit 2>/dev/null
+chvt 1 2>/dev/null
 mount -o remount,rw "$BOOT" 2>/dev/null
 [ -f "$CSV" ] || echo "number,serial,model,ethernet_mac,wifi_mac" > "$CSV"
 
