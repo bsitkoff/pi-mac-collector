@@ -18,9 +18,12 @@ chmod +x "$BOOT/collect-macs.sh" 2>/dev/null || true
 [ -f "$BOOT/cmdline.txt.orig" ] || cp "$BOOT/cmdline.txt" "$BOOT/cmdline.txt.orig"
 
 # cmdline.txt must stay a single line. Drop any earlier systemd.run
-# settings (e.g. Imager's own firstrun), then add ours.
-LINE=$(head -1 "$BOOT/cmdline.txt.orig" | tr ' ' '\n' \
-  | grep -v -e '^systemd\.run' -e '^systemd\.unit=' -e '^splash$' -e '^plymouth' -e '^$' | tr '\n' ' ')
+# settings (e.g. Imager's own firstrun), then add ours. Build from the
+# live cmdline.txt, never the .orig copy: first boot changes the disk ID.
+# root= points at the SD card directly so a changed disk ID cannot break it.
+LINE=$(head -1 "$BOOT/cmdline.txt" | tr ' ' '\n' \
+  | grep -v -e '^systemd\.run' -e '^systemd\.unit=' -e '^splash$' -e '^plymouth' -e '^resize$' -e '^$' \
+  | sed 's#^root=PARTUUID=.*#root=/dev/mmcblk0p2#' | tr '\n' ' ')
 LINE="${LINE}systemd.run=/boot/firmware/collect-macs.sh systemd.run_success_action=poweroff systemd.run_failure_action=poweroff systemd.unit=kernel-command-line.target"
 printf '%s\n' "$LINE" > "$BOOT/cmdline.txt"
 
